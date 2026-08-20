@@ -1,0 +1,68 @@
+name: TaskFlow CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, master, develop]
+  pull_request:
+    branches: [main, master, develop]
+
+jobs:
+  # ---------------------------------------------------------
+  # Quality Assurance: Linting, Unit & Integration Tests, Build
+  # ---------------------------------------------------------
+  lint-and-test:
+    name: Lint, Test & Build (Node ${{ matrix.node-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [18.x, 20.x]
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js ${{ matrix.node-version }}
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+          cache: 'npm'
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Validate TypeScript Types & Syntax (Lint)
+        run: npm run lint
+
+      - name: Execute Automated Test Suite (Vitest + Supertest)
+        run: npm test
+
+      - name: Compile Production Artifacts (Vite & Express Bundle)
+        run: npm run build
+        env:
+          NODE_ENV: production
+
+  # ---------------------------------------------------------
+  # Docker Container Build Verification
+  # ---------------------------------------------------------
+  docker-build:
+    name: Docker Container Image Build
+    runs-on: ubuntu-latest
+    needs: lint-and-test
+    if: github.event_name == 'push'
+
+    steps:
+      - name: Checkout Source Code
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      - name: Build Production Docker Image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          file: ./Dockerfile
+          push: false
+          tags: taskflow-app:latest
+          cache-from: type=gha
+          cache-to: type=gha,mode=max

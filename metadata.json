@@ -1,0 +1,6 @@
+{
+  "name": "Todo Management API & App",
+  "description": "Production-grade offline-first MERN task platform with minimal editorial aesthetic, user settings, super admin console, telemetry diagnostics, authentication experience, IndexedDB caching, WebSockets, data mobility, and automated tests.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

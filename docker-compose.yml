@@ -1,0 +1,76 @@
+version: '3.8'
+
+services:
+  # ---------------------------------------------------------
+  # Full-Stack Application Service (Express + React PWA)
+  # ---------------------------------------------------------
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: taskflow-app
+    restart: unless-stopped
+    ports:
+      - '3000:3000'
+    environment:
+      - PORT=3000
+      - NODE_ENV=production
+      - MONGODB_URI=mongodb://mongodb:27017/taskflow
+      - JWT_SECRET=taskflow_production_secure_jwt_secret_key_2026
+      - DISABLE_HMR=true
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - taskflow-network
+
+  # ---------------------------------------------------------
+  # MongoDB Database Service
+  # ---------------------------------------------------------
+  mongodb:
+    image: mongo:7.0-jammy
+    container_name: taskflow-mongodb
+    restart: unless-stopped
+    ports:
+      - '27017:27017'
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      - MONGO_INITDB_DATABASE=taskflow
+    healthcheck:
+      test: ['CMD', 'mongosh', '--eval', 'db.adminCommand("ping")']
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+    networks:
+      - taskflow-network
+
+  # ---------------------------------------------------------
+  # MongoDB Web Admin UI (Optional Dev Admin Dashboard)
+  # ---------------------------------------------------------
+  mongo-express:
+    image: mongo-express:1.0.2-20-alpine
+    container_name: taskflow-mongo-express
+    restart: unless-stopped
+    ports:
+      - '8081:8081'
+    environment:
+      - ME_CONFIG_MONGODB_SERVER=mongodb
+      - ME_CONFIG_MONGODB_PORT=27017
+      - ME_CONFIG_MONGODB_ENABLE_ADMIN=true
+      - ME_CONFIG_BASICAUTH_USERNAME=admin
+      - ME_CONFIG_BASICAUTH_PASSWORD=password123
+    depends_on:
+      mongodb:
+        condition: service_healthy
+    networks:
+      - taskflow-network
+
+volumes:
+  mongodb_data:
+    driver: local
+
+networks:
+  taskflow-network:
+    driver: bridge
