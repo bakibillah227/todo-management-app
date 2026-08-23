@@ -10,10 +10,7 @@ import {
   ChevronDown,
   ChevronUp,
   Tag,
-  Bookmark,
   CloudOff,
-  Clock,
-  Flame,
 } from 'lucide-react';
 import { Todo, Priority } from '../../types';
 import { getCategoryTheme } from '../../utils/categoryTheme';
@@ -245,13 +242,12 @@ export const TodoCard: React.FC<TodoCardProps> = ({
               <>
                 <span className="text-neutral-300 select-none">&bull;</span>
                 <span
-                  className={`inline-flex items-center gap-1 px-1.5 py-0.2 rounded text-[10px] font-normal border ${
+                  className={`inline-flex items-center gap-1 px-1.5 py-px rounded text-[10px] font-normal border ${
                     badgeConfig.bg
                   } ${badgeConfig.text} ${badgeConfig.border} ${
                     isCompleted ? 'opacity-50 grayscale-50' : ''
                   }`}
                 >
-                  {priority === 'high' && <Flame className="w-2.5 h-2.5 text-rose-500" />}
                   <span>{badgeConfig.label}</span>
                 </span>
               </>
@@ -262,7 +258,7 @@ export const TodoCard: React.FC<TodoCardProps> = ({
               <>
                 <span className="text-neutral-300 select-none">&bull;</span>
                 <span
-                  className="inline-flex items-center gap-1 text-[10px] text-amber-700 bg-amber-50 px-1.5 py-0.5 rounded border border-amber-200/70"
+                  className="inline-flex items-center gap-1 text-[10px] text-amber-700 bg-amber-50 px-1.5 py-px rounded border border-amber-200/70"
                   title="Saved offline, syncing pending"
                 >
                   <CloudOff className="w-2.5 h-2.5 text-amber-500" />

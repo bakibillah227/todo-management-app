@@ -1,7 +1,6 @@
 import React from 'react';
 import {
   Menu,
-  Plus,
   Search,
   X,
   RefreshCw,
@@ -11,7 +10,6 @@ import { SyncStatusIndicator } from '../ui/SyncStatusIndicator';
 
 interface NavbarProps {
   onToggleMobileSidebar: () => void;
-  onOpenCreate: () => void;
   onOpenSettings?: () => void;
   onOpenAuth?: () => void;
   onRefresh?: () => void;
@@ -25,7 +23,6 @@ interface NavbarProps {
 
 export const Navbar: React.FC<NavbarProps> = ({
   onToggleMobileSidebar,
-  onOpenCreate,
   onOpenSettings,
   onOpenAuth,
   onRefresh,
@@ -38,11 +35,6 @@ export const Navbar: React.FC<NavbarProps> = ({
 }) => {
   const { user } = useAuth();
   const userInitial = user?.name ? user.name.charAt(0).toUpperCase() : 'U';
-
-  const isMac =
-    typeof navigator !== 'undefined' &&
-    navigator.platform.toUpperCase().indexOf('MAC') >= 0;
-  const modKey = isMac ? '⌘' : 'Ctrl';
 
   return (
     <header
@@ -122,18 +114,6 @@ export const Navbar: React.FC<NavbarProps> = ({
               <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin text-neutral-900' : ''}`} />
             </button>
           )}
-
-          {/* Primary New Task Action */}
-          <button
-            id="navbar-create-task-btn"
-            type="button"
-            onClick={onOpenCreate}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white transition-colors cursor-pointer shadow-xs focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none"
-            title={`New Task (${modKey}+K)`}
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>New Task</span>
-          </button>
 
           {/* User Profile Avatar Trigger */}
           <button

@@ -9,7 +9,6 @@ describe('HeaderBar Component', () => {
     const handlePriorityChange = vi.fn();
     const handleSortChange = vi.fn();
     const handleViewModeChange = vi.fn();
-    const handleOpenCreate = vi.fn();
     const handleResetFilters = vi.fn();
 
     render(
@@ -22,7 +21,6 @@ describe('HeaderBar Component', () => {
         onSortChange={handleSortChange}
         viewMode="list"
         onViewModeChange={handleViewModeChange}
-        onOpenCreate={handleOpenCreate}
         onResetFilters={handleResetFilters}
         hasActiveFilters={false}
       />
@@ -48,7 +46,6 @@ describe('HeaderBar Component', () => {
         onSortChange={vi.fn()}
         viewMode="list"
         onViewModeChange={handleViewModeChange}
-        onOpenCreate={vi.fn()}
         onResetFilters={vi.fn()}
         hasActiveFilters={false}
       />
@@ -61,29 +58,5 @@ describe('HeaderBar Component', () => {
     const calendarBtn = screen.getByRole('button', { name: /calendar/i });
     fireEvent.click(calendarBtn);
     expect(handleViewModeChange).toHaveBeenCalledWith('calendar');
-  });
-
-  it('triggers onOpenCreate when quick action button is clicked', () => {
-    const handleOpenCreate = vi.fn();
-
-    render(
-      <HeaderBar
-        search=""
-        onSearchChange={vi.fn()}
-        priority="all"
-        onPriorityChange={vi.fn()}
-        sort="newest"
-        onSortChange={vi.fn()}
-        viewMode="list"
-        onViewModeChange={vi.fn()}
-        onOpenCreate={handleOpenCreate}
-        onResetFilters={vi.fn()}
-        hasActiveFilters={false}
-      />
-    );
-
-    const createBtn = screen.getByRole('button', { name: /new task/i });
-    fireEvent.click(createBtn);
-    expect(handleOpenCreate).toHaveBeenCalled();
   });
 });

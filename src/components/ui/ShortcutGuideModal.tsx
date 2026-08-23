@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Keyboard, X, Sparkles } from 'lucide-react';
+import { Keyboard, X } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 interface ShortcutGuideModalProps {
@@ -150,8 +150,7 @@ export const ShortcutGuideModal: React.FC<ShortcutGuideModalProps> = ({
 
             {/* Footer */}
             <div className="mt-5 pt-3.5 border-t border-neutral-100 flex items-center justify-between text-xs text-neutral-500">
-              <span className="flex items-center gap-1 text-neutral-900 font-semibold text-[11px]">
-                <Sparkles className="w-3.5 h-3.5" />
+              <span className="text-neutral-500 font-medium text-[11px]">
                 Press <kbd className="px-1.5 py-0.5 text-[10px] bg-neutral-100 rounded border border-neutral-300 font-mono text-neutral-700">?</kbd> anytime to view
               </span>
               <button

@@ -98,7 +98,7 @@ export const StickyWallView: React.FC<StickyWallViewProps> = ({
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {Array.from({ length: 6 }).map((_, i) => (
-            <div key={i} className="h-36 rounded-2xl bg-neutral-200/50 animate-pulse" />
+            <div key={i} className="h-36 rounded-xl bg-neutral-200/50 animate-pulse" />
           ))}
         </div>
       </div>
@@ -162,7 +162,7 @@ export const StickyWallView: React.FC<StickyWallViewProps> = ({
           id="sticky-wall-add-note-card"
           type="button"
           onClick={() => onOpenCreate(selectedCategory !== 'all' ? selectedCategory : undefined)}
-          className="group min-h-[220px] rounded-2xl border-2 border-dashed border-neutral-200 hover:border-neutral-400 bg-neutral-50/50 hover:bg-white p-5 flex flex-col items-center justify-center text-center transition-all cursor-pointer shadow-2xs hover:shadow-sm"
+          className="group min-h-[220px] rounded-xl border-2 border-dashed border-neutral-200 hover:border-neutral-400 bg-neutral-50/50 hover:bg-white p-5 flex flex-col items-center justify-center text-center transition-all cursor-pointer shadow-2xs hover:shadow-sm"
         >
           <div className="w-10 h-10 rounded-xl bg-white border border-neutral-200/80 group-hover:bg-neutral-900 group-hover:text-white text-neutral-600 flex items-center justify-center mb-3 transition-colors shadow-2xs">
             <Plus className="w-5 h-5 stroke-[2]" />
@@ -193,7 +193,7 @@ export const StickyWallView: React.FC<StickyWallViewProps> = ({
                 transition={{ duration: 0.15 }}
                 key={id}
                 id={`sticky-note-${id}`}
-                className={`relative rounded-2xl border ${palette.bg} ${palette.border} ${palette.hoverBorder} p-4 sm:p-4.5 flex flex-col justify-between transition-all shadow-xs hover:shadow-md group ${
+                className={`relative rounded-xl border ${palette.bg} ${palette.border} ${palette.hoverBorder} p-4 sm:p-4.5 flex flex-col justify-between transition-all shadow-xs hover:shadow-md group ${
                   todo.completed ? 'opacity-70' : ''
                 }`}
               >
@@ -359,7 +359,7 @@ export const StickyWallView: React.FC<StickyWallViewProps> = ({
                       todo.tags.slice(0, 2).map((tag, idx) => (
                         <span
                           key={idx}
-                          className="px-1.5 py-0.2 rounded bg-black/5 text-neutral-800 font-normal truncate max-w-[80px]"
+                          className="px-1.5 py-px rounded bg-black/5 text-neutral-800 font-normal truncate max-w-[80px]"
                         >
                           #{tag}
                         </span>
@@ -406,7 +406,7 @@ export const StickyWallView: React.FC<StickyWallViewProps> = ({
 
       {/* Empty State */}
       {filteredTodos.length === 0 && (
-        <div className="p-8 text-center bg-white border border-dashed border-neutral-200 rounded-2xl">
+        <div className="p-8 text-center bg-white border border-dashed border-neutral-200 rounded-xl">
           <StickyIcon className="w-8 h-8 text-neutral-300 mx-auto mb-2" />
           <h3 className="text-xs font-medium text-neutral-800">No sticky notes found</h3>
           <p className="text-xs text-neutral-400 mt-1 mb-3">

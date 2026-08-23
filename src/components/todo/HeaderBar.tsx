@@ -2,7 +2,6 @@ import React, { useState } from 'react';
 import {
   Search,
   X,
-  Plus,
   ArrowUpDown,
   RotateCcw,
   List,
@@ -21,7 +20,6 @@ interface HeaderBarProps {
   onSortChange: (val: SortOption) => void;
   viewMode?: AppViewMode;
   onViewModeChange?: (mode: AppViewMode) => void;
-  onOpenCreate: () => void;
   onResetFilters: () => void;
   hasActiveFilters: boolean;
 }
@@ -35,7 +33,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onSortChange,
   viewMode = 'list',
   onViewModeChange,
-  onOpenCreate,
   onResetFilters,
   hasActiveFilters,
 }) => {
@@ -46,7 +43,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   return (
     <div
       id="todo-header-bar"
-      className="bg-white border border-neutral-200/80 rounded-2xl p-3 mb-4 shadow-2xs space-y-2.5 transition-all"
+      className="bg-white border border-neutral-200/80 rounded-xl p-3 mb-4 shadow-2xs space-y-2.5 transition-all"
     >
       <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5">
         {/* 1. Clean Search input */}
@@ -60,7 +57,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             placeholder="Search tasks, notes..."
-            className="w-full pl-8.5 pr-8 py-2 bg-neutral-50/70 border border-neutral-200/70 rounded-xl text-xs text-neutral-900 placeholder-neutral-400 focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white transition-colors"
+            className="w-full pl-8.5 pr-8 py-2 bg-neutral-50/70 border border-neutral-200/70 rounded-lg text-xs text-neutral-900 placeholder-neutral-400 focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white transition-colors"
           />
           <div className="absolute inset-y-0 right-0 pr-2.5 flex items-center">
             {search ? (
@@ -88,7 +85,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             id="toggle-filters-btn"
             type="button"
             onClick={() => setIsFiltersOpen(!isFiltersOpen)}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-xl text-xs font-normal border transition-colors cursor-pointer ${
+            className={`inline-flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-normal border transition-colors cursor-pointer ${
               hasActiveFilters || isFiltersOpen
                 ? 'bg-neutral-900 text-white border-neutral-900 font-medium'
                 : 'bg-neutral-50/80 border-neutral-200/70 text-neutral-600 hover:bg-neutral-100'
@@ -98,18 +95,18 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
             <SlidersHorizontal className="w-3.5 h-3.5" />
             <span className="hidden sm:inline">Filter</span>
             {hasActiveFilters && (
-              <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-neutral-400" />
             )}
           </button>
 
           {/* View Mode Switcher */}
           {onViewModeChange && (
-            <div className="flex items-center bg-neutral-100/90 rounded-xl p-0.5 border border-neutral-200/60">
+            <div className="flex items-center bg-neutral-100/90 rounded-lg p-0.5 border border-neutral-200/60">
               <button
                 id="view-mode-list-btn"
                 type="button"
                 onClick={() => onViewModeChange('list')}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === 'list'
                     ? 'bg-white text-neutral-900 shadow-2xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -125,7 +122,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 id="view-mode-kanban-btn"
                 type="button"
                 onClick={() => onViewModeChange('kanban')}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === 'kanban'
                     ? 'bg-white text-neutral-900 shadow-2xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -141,7 +138,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
                 id="view-mode-calendar-btn"
                 type="button"
                 onClick={() => onViewModeChange('calendar')}
-                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   viewMode === 'calendar'
                     ? 'bg-white text-neutral-900 shadow-2xs'
                     : 'text-neutral-600 hover:text-neutral-900'
@@ -154,18 +151,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
               </button>
             </div>
           )}
-
-          {/* Quick Create Task */}
-          <button
-            id="todo-header-create-btn"
-            type="button"
-            onClick={onOpenCreate}
-            aria-label="New Task"
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2 bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl text-xs font-medium transition-colors cursor-pointer shadow-xs focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none"
-          >
-            <Plus className="w-3.5 h-3.5 stroke-[2.5]" />
-            <span>Add task</span>
-          </button>
         </div>
       </div>
 

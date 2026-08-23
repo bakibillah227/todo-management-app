@@ -170,9 +170,9 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
                 </div>
 
                 <div className="space-y-2">
-                  <h5 className="text-xs font-medium text-neutral-800">Session Security</h5>
+                  <h5 className="text-xs font-medium text-neutral-800">Privacy</h5>
                   <p className="text-xs text-neutral-500 leading-relaxed font-normal">
-                    Your tasks, tags, and categories are encrypted and isolated under your tenant account. Local data is cached securely in your browser using IndexedDB.
+                    Your data belongs to your account alone, and recent tasks are kept on this device so the app works offline.
                   </p>
                 </div>
 

@@ -139,7 +139,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
         data-testid="kanban-loading-skeleton"
       >
         {['To Do', 'In Progress', 'Completed'].map((col) => (
-          <div key={col} className="rounded-2xl border border-neutral-200/80 bg-neutral-50/60 p-4 space-y-3">
+          <div key={col} className="rounded-xl border border-neutral-200/80 bg-neutral-50/60 p-4 space-y-3">
             <div className="h-4 w-24 bg-neutral-200/70 animate-pulse rounded-lg" />
             {Array.from({ length: 2 }).map((_, i) => (
               <div key={i} className="bg-white rounded-xl border border-neutral-200/80 p-4 space-y-2">
@@ -167,7 +167,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
               onDragOver={(e) => handleDragOver(e, col.id)}
               onDragLeave={handleDragLeave}
               onDrop={(e) => handleDrop(e, col.id)}
-              className={`bg-[#FBFBFA] rounded-2xl p-3.5 border border-neutral-200/80 flex flex-col min-h-[500px] transition-colors ${
+              className={`bg-[#FBFBFA] rounded-xl p-3.5 border border-neutral-200/80 flex flex-col min-h-[500px] transition-colors ${
                 isDropActive ? 'bg-neutral-100/90 ring-1 ring-neutral-400' : ''
               }`}
             >
@@ -177,7 +177,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                   <h3 className="text-xs font-medium text-neutral-900">
                     {col.title}
                   </h3>
-                  <span className="text-[11px] font-mono px-1.5 py-0.2 rounded-full bg-white border border-neutral-200/80 text-neutral-600">
+                  <span className="text-[11px] tabular-nums px-1.5 py-px rounded-full bg-white border border-neutral-200/80 text-neutral-600">
                     {col.count}
                   </span>
                 </div>
@@ -216,14 +216,14 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                       <div className="flex items-center justify-between mb-1.5">
                         <div className="flex items-center gap-1.5">
                           <span className={`w-1.5 h-1.5 rounded-full ${theme.dotColor}`} />
-                          <span className="text-[10px] uppercase font-mono tracking-wider text-neutral-400">
+                          <span className="text-[10px] uppercase tracking-wider text-neutral-400">
                             {todo.category || 'General'}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-1.5">
                           {todo.priority === 'high' && (
-                            <span className="text-[9px] font-medium px-1.5 py-0.2 rounded bg-rose-50 text-rose-700 border border-rose-200/80">
+                            <span className="text-[9px] font-medium px-1.5 py-px rounded bg-rose-50 text-rose-700 border border-rose-200/80">
                               High
                             </span>
                           )}
@@ -253,7 +253,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                           {todo.tags.map((tag, idx) => (
                             <span
                               key={idx}
-                              className="text-[9px] text-neutral-600 bg-neutral-100 px-1.5 py-0.2 rounded font-normal"
+                              className="text-[9px] text-neutral-600 bg-neutral-100 px-1.5 py-px rounded font-normal"
                             >
                               #{tag}
                             </span>
@@ -264,7 +264,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                       {/* Footer: Subtasks & Due Date */}
                       <div className="flex items-center justify-between text-[10px] text-neutral-400 pt-1.5 border-t border-neutral-100">
                         {subtasks.length > 0 ? (
-                          <div className="flex items-center gap-1 font-mono text-neutral-600">
+                          <div className="flex items-center gap-1 tabular-nums text-neutral-600">
                             <ListChecks className="w-3 h-3 text-neutral-400" />
                             <span>
                               {completedSubtasksCount}/{subtasks.length}
@@ -275,7 +275,7 @@ export const KanbanBoard: React.FC<KanbanBoardProps> = ({
                         )}
 
                         {todo.dueDate && (
-                          <div className="flex items-center gap-1 font-mono text-neutral-500">
+                          <div className="flex items-center gap-1 tabular-nums text-neutral-500">
                             <Clock className="w-3 h-3 text-neutral-400" />
                             <span>
                               {new Date(todo.dueDate).toLocaleDateString(undefined, {

@@ -495,7 +495,6 @@ export default function App() {
     onSortChange: setSort,
     viewMode: headerViewMode,
     onViewModeChange: handleHeaderViewModeChange,
-    onOpenCreate: handleOpenCreate,
     hasActiveFilters,
   };
 

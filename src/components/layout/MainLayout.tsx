@@ -133,7 +133,6 @@ export const MainLayout: React.FC<MainLayoutProps> = ({
         {/* Top Navbar */}
         <Navbar
           onToggleMobileSidebar={() => setIsMobileSidebarOpen((prev) => !prev)}
-          onOpenCreate={onOpenCreate}
           onOpenSettings={handleOpenSettingsModal}
           onOpenAuth={onOpenAuth}
           onRefresh={onRefresh}

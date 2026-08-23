@@ -63,7 +63,7 @@ export const Register: React.FC<RegisterProps> = ({
     setLoading(true);
     try {
       await register(trimmedName, trimmedEmail, password);
-      showToast(`Welcome, ${trimmedName}! Your workspace is ready.`, 'success');
+      showToast(`Welcome, ${trimmedName}.`, 'success');
       if (onSuccess) onSuccess();
     } catch (err: any) {
       let msg = 'Registration failed. An account with this email may already exist.';
@@ -115,7 +115,7 @@ export const Register: React.FC<RegisterProps> = ({
               Create your account
             </h1>
             <p className="text-xs text-neutral-500 font-normal">
-              Get started with a free, private TaskFlow workspace.
+              Free for personal use. No credit card required.
             </p>
           </div>
 
@@ -181,7 +181,7 @@ export const Register: React.FC<RegisterProps> = ({
                   Password
                 </label>
                 <span className="text-[10px] text-neutral-400 font-normal">
-                  {passwordHasMinLength ? '✓ 6+ chars' : 'Min 6 chars'}
+                  {passwordHasMinLength ? 'Looks good' : 'At least 6 characters'}
                 </span>
               </div>
               <div className="relative">
@@ -228,7 +228,7 @@ export const Register: React.FC<RegisterProps> = ({
                       passwordsMatch ? 'text-emerald-600' : 'text-rose-600'
                     }`}
                   >
-                    {passwordsMatch ? '✓ Matches' : 'Mismatch'}
+                    {passwordsMatch ? 'Matches' : "Doesn't match"}
                   </span>
                 )}
               </div>
@@ -259,7 +259,7 @@ export const Register: React.FC<RegisterProps> = ({
               {loading ? (
                 <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
               ) : (
-                <span>Create Workspace</span>
+                  <span>Create Account</span>
               )}
             </button>
           </form>
@@ -282,7 +282,7 @@ export const Register: React.FC<RegisterProps> = ({
       {/* Bottom Minimal Footer / Privacy assurance */}
       <div className="w-full max-w-sm mx-auto text-center text-[11px] text-neutral-400 font-normal flex items-center justify-center gap-1.5 pb-2">
         <ShieldCheck className="w-3.5 h-3.5 text-neutral-400" />
-        <span>Bcrypt salted password encryption & isolated tenant DB</span>
+        <span>Private by default. Export or delete your data anytime</span>
       </div>
     </div>
   );

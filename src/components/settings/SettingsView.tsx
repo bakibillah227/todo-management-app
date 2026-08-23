@@ -250,7 +250,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                       className="w-full px-3 py-2 text-xs rounded-lg border border-neutral-200 bg-neutral-50 text-neutral-500 font-mono cursor-not-allowed"
                     />
                     <p className="text-[11px] text-neutral-400 mt-1">
-                      Account email is fixed to maintain tenant isolation and security boundaries.
+                      Your email can't be changed right now.
                     </p>
                   </div>
 
@@ -317,8 +317,8 @@ export const SettingsView: React.FC<SettingsViewProps> = ({
                 ) : (
                   <div className="flex items-center justify-between">
                     <div>
-                      <div className="text-xs font-medium text-neutral-900">Sign Out of Workspace</div>
-                      <div className="text-[11px] text-neutral-500">Clear JWT auth tokens on this browser</div>
+                      <div className="text-xs font-medium text-neutral-900">Sign Out</div>
+                      <div className="text-[11px] text-neutral-500">End your session on this browser</div>
                     </div>
                     <button
                       type="button"

@@ -155,7 +155,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Primary Navigation */}
         <div>
           <div className="px-2.5 mb-1.5">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-neutral-400">
               Tasks
             </span>
           </div>
@@ -183,7 +183,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <span>Upcoming</span>
               </div>
               <span
-                className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
+                className={`text-[11px] tabular-nums px-1.5 rounded ${
                   isUpcomingActive
                     ? 'bg-white text-neutral-900 font-medium shadow-2xs'
                     : 'text-neutral-400 group-hover:text-neutral-600'
@@ -215,7 +215,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 <span>Today</span>
               </div>
               <span
-                className={`text-[11px] font-mono px-1.5 py-0.2 rounded ${
+                className={`text-[11px] tabular-nums px-1.5 rounded ${
                   isTodayActive
                     ? 'bg-white text-neutral-900 font-medium shadow-2xs'
                     : 'text-neutral-400 group-hover:text-neutral-600'
@@ -299,7 +299,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
         {/* Organization / Lists Section */}
         <div>
           <div className="px-2.5 mb-1.5 flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-400">
+            <span className="text-[11px] font-medium uppercase tracking-wider text-neutral-400">
               Lists
             </span>
             {selectedCategory !== 'all' && onSelectCategory && (
@@ -335,7 +335,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     <span>{cat.label}</span>
                   </div>
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.2 rounded ${
+                    className={`text-[10px] tabular-nums px-1.5 rounded ${
                       isSelected
                         ? 'bg-white text-neutral-900 font-medium shadow-2xs'
                         : 'text-neutral-400 group-hover:text-neutral-600'
@@ -363,19 +363,14 @@ export const Sidebar: React.FC<SidebarProps> = ({
                 }
                 if (onCloseMobile) onCloseMobile();
               }}
-              className={`w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none ${
+              className={`w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg text-xs font-medium transition-colors cursor-pointer focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none ${
                 viewMode === 'admin'
                   ? 'bg-neutral-900 text-white shadow-2xs'
                   : 'text-neutral-700 hover:text-neutral-900 hover:bg-neutral-100'
               }`}
             >
-              <div className="flex items-center gap-2.5">
-                <ShieldCheck className={`w-3.5 h-3.5 ${viewMode === 'admin' ? 'text-emerald-400' : 'text-neutral-600'}`} />
-                <span>Admin Console</span>
-              </div>
-              <span className="text-[9px] uppercase tracking-wider font-bold px-1.5 py-0.2 rounded bg-neutral-200/60 text-neutral-700 group-hover:bg-neutral-200">
-                Admin
-              </span>
+              <ShieldCheck className={`w-3.5 h-3.5 ${viewMode === 'admin' ? 'text-white' : 'text-neutral-400'}`} />
+              <span>Admin Console</span>
             </button>
           )}
 

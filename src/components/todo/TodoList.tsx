@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react';
 import { TodoCard } from './TodoCard';
 import { TodoListSkeleton } from '../ui/Skeleton';
 import { Todo } from '../../types';
-import { Plus, SearchX, Inbox, CalendarCheck, Sparkles } from 'lucide-react';
+import { Plus, SearchX, Inbox, CalendarCheck, Calendar } from 'lucide-react';
 
 interface TodoListProps {
   todos: Todo[];
@@ -61,7 +61,7 @@ export const TodoList: React.FC<TodoListProps> = ({
           <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-500 flex items-center justify-center mx-auto mb-2.5 border border-neutral-200/60">
             <SearchX className="w-4 h-4" />
           </div>
-          <h3 className="text-xs font-medium text-neutral-900">
+          <h3 className="text-sm font-medium text-neutral-900">
             {emptyTitle || 'No matching tasks'}
           </h3>
           <p className="text-xs text-neutral-500 max-w-xs mx-auto mt-1 mb-4 leading-relaxed font-normal">
@@ -88,12 +88,12 @@ export const TodoList: React.FC<TodoListProps> = ({
 
     if (section === 'today') {
       defaultTitle = 'Nothing planned for today.';
-      defaultSubtitle = 'Add a task or enjoy a restful focus day.';
-      icon = <CalendarCheck className="w-4 h-4 text-emerald-600" />;
+      defaultSubtitle = 'Add a task or enjoy a quiet day.';
+      icon = <CalendarCheck className="w-4 h-4 text-neutral-500" />;
     } else if (section === 'upcoming') {
       defaultTitle = 'Your schedule is clear.';
-      defaultSubtitle = 'No upcoming deadlines or scheduled events.';
-      icon = <Sparkles className="w-4 h-4 text-neutral-500" />;
+      defaultSubtitle = 'Nothing due in the days ahead.';
+      icon = <Calendar className="w-4 h-4 text-neutral-500" />;
     }
 
     return (
@@ -107,7 +107,7 @@ export const TodoList: React.FC<TodoListProps> = ({
         <div className="w-9 h-9 rounded-lg bg-neutral-100 text-neutral-500 flex items-center justify-center mx-auto mb-2.5 border border-neutral-200/60">
           {icon}
         </div>
-        <h3 className="text-xs font-medium text-neutral-900">
+        <h3 className="text-sm font-medium text-neutral-900">
           {emptyTitle || defaultTitle}
         </h3>
         <p className="text-xs text-neutral-500 max-w-xs mx-auto mt-1 mb-4 leading-relaxed font-normal">

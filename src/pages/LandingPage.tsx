@@ -7,9 +7,6 @@ import {
   ListTodo,
   Columns3,
   Calendar as CalendarIcon,
-  WifiOff,
-  Tag,
-  Download,
   ListChecks,
   Clock,
 } from 'lucide-react';
@@ -99,9 +96,6 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               <span className="font-semibold text-sm tracking-tight text-neutral-900">
                 TaskFlow
               </span>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono font-medium text-neutral-500 bg-neutral-100 border border-neutral-200/80 rounded">
-                v2.4
-              </span>
             </div>
           </div>
 
@@ -111,7 +105,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
               href="#preview"
               className="hover:text-neutral-900 transition-colors"
             >
-              Workspace
+              Preview
             </a>
             <a
               href="#features"
@@ -171,36 +165,31 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       </header>
 
       {/* 2. Hero Section */}
-      <section className="pt-16 pb-14 sm:pt-20 sm:pb-18 px-4 sm:px-6">
-        <div className="max-w-4xl mx-auto text-center space-y-5">
-          {/* Eyebrow badge */}
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-neutral-100/90 border border-neutral-200/80 text-[11px] text-neutral-600 font-mono tracking-tight">
-            <span>TASKFLOW // CALM PRODUCTIVITY</span>
-          </div>
-
+      <section className="pt-20 pb-14 sm:pt-28 sm:pb-18 px-4 sm:px-6">
+        <div className="max-w-4xl mx-auto text-center space-y-6">
           {/* Main Headline */}
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-neutral-900 leading-[1.15]">
+          <h1 className="font-display text-4xl sm:text-[3.4rem] font-medium tracking-tight text-neutral-900 leading-[1.12]">
             Order for your thoughts.
             <br />
-            <span className="text-neutral-500 font-normal">Clarity for your work.</span>
+            <span className="italic text-neutral-400">Clarity for your work.</span>
           </h1>
 
           {/* Subheadline */}
-          <p className="max-w-2xl mx-auto text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
-            A quiet, precision task manager built for focused individuals and teams.
-            Streamlined task rows, nested checklists, multi-view workflows, and
-            instant offline-first synchronization.
+          <p className="max-w-xl mx-auto text-sm sm:text-base text-neutral-600 font-normal leading-relaxed">
+            A task manager that stays out of the way. Plain lists, real
+            checklists, three views of your work — synced everywhere, even
+            offline.
           </p>
 
           {/* CTA Buttons */}
-          <div className="pt-3 flex flex-wrap items-center justify-center gap-3">
+          <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
             {isAuthenticated ? (
               <button
                 type="button"
                 onClick={onNavigateApp}
                 className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center gap-2 shadow-sm active:scale-[0.99]"
               >
-                <span>Open Your Workspace</span>
+                <span>Open TaskFlow</span>
                 <ArrowRight className="w-4 h-4" />
               </button>
             ) : (
@@ -210,7 +199,7 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onNavigateRegister}
                   className="px-5 py-2.5 bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg text-xs sm:text-sm font-medium transition-all cursor-pointer flex items-center gap-2 shadow-sm active:scale-[0.99]"
                 >
-                  <span>Start Organizing Free</span>
+                  <span>Create free account</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <button
@@ -218,27 +207,27 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                   onClick={onNavigateLogin}
                   className="px-4 py-2.5 bg-white hover:bg-neutral-50 text-neutral-700 border border-neutral-200/90 rounded-lg text-xs sm:text-sm font-normal transition-colors cursor-pointer"
                 >
-                  Sign In to Workspace
+                  Sign in
                 </button>
               </>
             )}
           </div>
 
           {/* Trust reassurance pills */}
-          <div className="pt-3 flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-neutral-500 font-normal">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[11px] text-neutral-500 font-normal">
             <span className="flex items-center gap-1">
               <Check className="w-3 h-3 text-neutral-500" />
-              No credit card required
+              Free for personal use
             </span>
             <span className="text-neutral-300 hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1">
               <Check className="w-3 h-3 text-neutral-500" />
-              Local-first & offline ready
+              Works offline
             </span>
             <span className="text-neutral-300 hidden sm:inline">&bull;</span>
             <span className="flex items-center gap-1">
               <Check className="w-3 h-3 text-neutral-500" />
-              Multi-device JWT isolation
+              Export everything, anytime
             </span>
           </div>
         </div>
@@ -338,8 +327,8 @@ export const LandingPage: React.FC<LandingPageProps> = ({
                 Finance
               </button>
             </div>
-            <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline">
-              CLICK TASK CHECKBOX TO INTERACT
+            <span className="text-[10px] text-neutral-400 hidden sm:inline">
+              Try it — click a checkbox
             </span>
           </div>
 
@@ -419,37 +408,37 @@ export const LandingPage: React.FC<LandingPageProps> = ({
 
           {previewView === 'kanban' && (
             <div className="p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 bg-neutral-50/30">
-              <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
-                <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
-                  <span>To Do</span>
-                  <span className="text-neutral-400 font-mono">1</span>
+                <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
+                  <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
+                    <span>To Do</span>
+                    <span className="text-neutral-400 tabular-nums">1</span>
+                  </div>
+                  <div className="p-2.5 rounded border border-neutral-200/80 bg-neutral-50/50 text-xs text-neutral-800 space-y-1">
+                    <p className="font-normal text-xs leading-tight">
+                      Finalize Q3 Roadmap Document
+                    </p>
+                    <span className="text-[10px] text-rose-600 block">High Priority</span>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded border border-neutral-200/80 bg-neutral-50/50 text-xs text-neutral-800 space-y-1">
-                  <p className="font-normal text-xs leading-tight">
-                    Finalize Q3 Roadmap Document
-                  </p>
-                  <span className="text-[10px] text-rose-600 block">High Priority</span>
-                </div>
-              </div>
 
-              <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
-                <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
-                  <span>In Progress</span>
-                  <span className="text-neutral-400 font-mono">1</span>
+                <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
+                  <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
+                    <span>In Progress</span>
+                    <span className="text-neutral-400 tabular-nums">1</span>
+                  </div>
+                  <div className="p-2.5 rounded border border-neutral-200/80 bg-neutral-50/50 text-xs text-neutral-800 space-y-1">
+                    <p className="font-normal text-xs leading-tight">
+                      Review Monthly Investment Portfolio
+                    </p>
+                    <span className="text-[10px] text-amber-600 block">Finance</span>
+                  </div>
                 </div>
-                <div className="p-2.5 rounded border border-neutral-200/80 bg-neutral-50/50 text-xs text-neutral-800 space-y-1">
-                  <p className="font-normal text-xs leading-tight">
-                    Review Monthly Investment Portfolio
-                  </p>
-                  <span className="text-[10px] text-amber-600 block">Finance</span>
-                </div>
-              </div>
 
-              <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
-                <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
-                  <span>Completed</span>
-                  <span className="text-neutral-400 font-mono">1</span>
-                </div>
+                <div className="p-3 bg-white rounded-lg border border-neutral-200/70 space-y-2">
+                  <div className="text-[11px] font-medium text-neutral-700 pb-1 border-b border-neutral-100 flex items-center justify-between">
+                    <span>Completed</span>
+                    <span className="text-neutral-400 tabular-nums">1</span>
+                  </div>
                 <div className="p-2.5 rounded border border-neutral-200/80 bg-neutral-50/50 text-xs text-neutral-400 line-through space-y-1">
                   <p className="font-normal text-xs leading-tight">
                     Prepare slide deck for Design Systems
@@ -476,166 +465,106 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         </div>
       </section>
 
-      {/* 4. Core Features Grid */}
+      {/* 4. Features */}
       <section id="features" className="py-16 border-t border-neutral-200/80 bg-white">
         <div className="max-w-5xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center space-y-2 max-w-2xl mx-auto">
-            <h2 className="text-2xl font-semibold tracking-tight text-neutral-900">
-              Designed for intentional focus
+          <div className="space-y-2 max-w-xl">
+            <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900">
+              Everything you need. Nothing you don't.
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-500 leading-relaxed font-normal">
-              Every detail in TaskFlow is built to reduce cognitive friction and keep your workspace calm.
+            <p className="text-sm text-neutral-500 leading-relaxed font-normal">
+              TaskFlow covers the whole life of a task without turning into a
+              project-management system.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Feature 1 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <ListTodo className="w-4 h-4" />
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
+            {[
+              {
+                title: 'One line per task',
+                body: 'Title, due date, list, priority — visible at a glance. Details unfold only when you want them.',
+              },
+              {
+                title: 'Checklists that go deep',
+                body: 'Break a task into steps, reorder them, and watch progress tick up right on the card.',
+              },
+              {
+                title: 'List, Board, Calendar',
+                body: 'The same tasks as a focused list, a Kanban board, or a month grid. Switch anytime; nothing moves.',
+              },
+              {
+                title: 'Works offline',
+                body: 'Keep working on a plane or a bad connection. Changes queue locally and sync when you\'re back.',
+              },
+              {
+                title: 'Categories and tags',
+                body: 'Group by project with five built-in lists, then slice across them with free-form tags.',
+              },
+              {
+                title: 'Your data is portable',
+                body: 'Export everything to JSON or CSV in one click, print a clean paper digest, or import it elsewhere.',
+              },
+            ].map((f, i) => (
+              <div key={f.title} className="border-t border-neutral-200 pt-4 space-y-1.5">
+                <span className="text-[11px] tabular-nums text-neutral-400">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h3 className="text-sm font-medium text-neutral-900">{f.title}</h3>
+                <p className="text-xs text-neutral-500 font-normal leading-relaxed">{f.body}</p>
               </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Row-Based Task Hierarchy
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Scan tasks effortlessly with compact, high-density row layouts that emphasize essential context over heavy decorative cards.
-              </p>
-            </div>
-
-            {/* Feature 2 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <ListChecks className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Granular Checklists
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Deconstruct complex milestones into actionable subtask items with instant inline progress tracking.
-              </p>
-            </div>
-
-            {/* Feature 3 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <Columns3 className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Multi-Perspective Views
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Switch seamlessly between streamlined task lists, visual Kanban boards, and timeline calendar grids without losing context.
-              </p>
-            </div>
-
-            {/* Feature 4 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <WifiOff className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Offline-First Persistence
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Work offline seamlessly with local IndexedDB storage. Changes automatically queue and synchronize with MongoDB when reconnected.
-              </p>
-            </div>
-
-            {/* Feature 5 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <Tag className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Categories & Dynamic Tags
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Organize projects across Work, Personal, Study, and Finance, paired with arbitrary tag filters for instant classification.
-              </p>
-            </div>
-
-            {/* Feature 6 */}
-            <div className="p-5 rounded-xl border border-neutral-200/80 bg-neutral-50/40 space-y-2.5">
-              <div className="w-8 h-8 rounded-lg bg-neutral-100 border border-neutral-200/80 flex items-center justify-center text-neutral-800">
-                <Download className="w-4 h-4" />
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Data Sovereignty
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Export and import your entire dataset in clean JSON or CSV formats, or generate formatted printable digests in one click.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 5. How it Works / Workflow */}
+      {/* 5. How it works */}
       <section id="workflow" className="py-16 border-t border-neutral-200/80 bg-[#FBFBFA]">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 space-y-12">
-          <div className="text-center space-y-2">
-            <h2 className="text-2xl font-semibold tracking-tight text-neutral-900">
-              The Three-Step Flow
-            </h2>
-            <p className="text-xs text-neutral-500 font-normal">
-              A minimalist cadence designed to keep momentum steady.
-            </p>
-          </div>
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 space-y-10">
+          <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900">
+            A quiet loop
+          </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {/* Step 1 */}
-            <div className="p-5 rounded-xl bg-white border border-neutral-200/80 space-y-3">
-              <div className="text-xs font-mono font-medium text-neutral-400">
-                STEP 01
+          <div className="divide-y divide-neutral-200 border-y border-neutral-200">
+            {[
+              {
+                title: 'Capture',
+                body: 'Add a task the moment it occurs to you — one keystroke from anywhere in the app.',
+              },
+              {
+                title: 'Arrange',
+                body: 'Give it a date, a list, a checklist. Only as much structure as it actually needs.',
+              },
+              {
+                title: 'Done',
+                body: 'Tick it off and move on. Finished work quietly fades instead of demanding attention.',
+              },
+            ].map((step, i) => (
+              <div key={step.title} className="py-6 flex items-baseline gap-6 sm:gap-10">
+                <span className="font-display italic text-lg text-neutral-300 w-8 flex-shrink-0 tabular-nums">
+                  {i + 1}.
+                </span>
+                <div className="space-y-1">
+                  <h3 className="text-sm font-medium text-neutral-900">{step.title}</h3>
+                  <p className="text-xs sm:text-sm text-neutral-500 font-normal leading-relaxed">
+                    {step.body}
+                  </p>
+                </div>
               </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Capture Immediately
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Record tasks as they arrive. Assign priority levels, due dates, categories, and tags using fast keyboard shortcuts.
-              </p>
-            </div>
-
-            {/* Step 2 */}
-            <div className="p-5 rounded-xl bg-white border border-neutral-200/80 space-y-3">
-              <div className="text-xs font-mono font-medium text-neutral-400">
-                STEP 02
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Structure Granularly
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Break complex outcomes into structured checklist items. Organize by day in Calendar or stage in Kanban.
-              </p>
-            </div>
-
-            {/* Step 3 */}
-            <div className="p-5 rounded-xl bg-white border border-neutral-200/80 space-y-3">
-              <div className="text-xs font-mono font-medium text-neutral-400">
-                STEP 03
-              </div>
-              <h3 className="text-sm font-medium text-neutral-900">
-                Execute Calmly
-              </h3>
-              <p className="text-xs text-neutral-500 font-normal leading-relaxed">
-                Work through your agenda item by item with zero distractions, knowing your progress is always safely stored.
-              </p>
-            </div>
+            ))}
           </div>
         </div>
       </section>
 
-      {/* 6. Philosophy / Manifesto Statement */}
+      {/* 6. Philosophy */}
       <section id="philosophy" className="py-16 border-t border-neutral-200/80 bg-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-4">
-          <span className="text-[11px] font-mono text-neutral-400 tracking-wider">
-            PRODUCT PHILOSOPHY
-          </span>
-          <h2 className="text-xl sm:text-2xl font-semibold tracking-tight text-neutral-900">
+          <h2 className="font-display italic text-xl sm:text-2xl text-neutral-900 leading-relaxed">
             "Tools should amplify clarity, not create noise."
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-500 font-normal leading-relaxed">
-            Most productivity software today overwhelms users with complex charts, excessive notifications, and bloated features. TaskFlow was built with the belief that the finest software is silent, fast, and stays out of your way.
+          <p className="text-xs sm:text-sm text-neutral-500 font-normal leading-relaxed max-w-xl mx-auto">
+            Most software wants more of your attention than the work deserves.
+            TaskFlow was built on the opposite bet: good tools are quiet, fast,
+            and get out of the way.
           </p>
         </div>
       </section>
@@ -643,11 +572,11 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       {/* 7. Final Call to Action */}
       <section className="py-16 border-t border-neutral-200/80 bg-[#FBFBFA]">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center space-y-5">
-          <h2 className="text-2xl sm:text-3xl font-semibold tracking-tight text-neutral-900">
+          <h2 className="font-display text-2xl sm:text-3xl font-medium tracking-tight text-neutral-900">
             Experience a calmer way to work.
           </h2>
           <p className="text-xs sm:text-sm text-neutral-500 font-normal max-w-md mx-auto leading-relaxed">
-            Create your workspace in seconds. Free forever for individual focus.
+            Free for individual use. Your tasks stay yours.
           </p>
 
           <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -687,13 +616,13 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       <footer className="py-8 border-t border-neutral-200/80 bg-white text-xs text-neutral-500">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2.5">
-            <div className="w-5 h-5 bg-neutral-900 text-white rounded flex items-center justify-center text-[10px] font-bold">
-              ✓
+            <div className="w-5 h-5 bg-neutral-900 text-white rounded flex items-center justify-center">
+              <Check className="w-3 h-3 stroke-[2.5]" />
             </div>
             <span className="font-medium text-neutral-800">TaskFlow</span>
             <span className="text-neutral-400">&bull;</span>
             <span className="text-[11px] text-neutral-400 font-normal">
-              Mindful productivity platform
+              Made for calm, focused work
             </span>
           </div>
 

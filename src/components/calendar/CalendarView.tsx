@@ -258,10 +258,10 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   if (loading && todos.length === 0) {
     return (
       <div className="space-y-3.5" data-testid="calendar-loading-skeleton">
-        <div className="bg-white rounded-2xl p-4 border border-neutral-200/80 shadow-2xs">
+        <div className="bg-white rounded-xl p-4 border border-neutral-200/80 shadow-2xs">
           <div className="h-8 w-56 bg-neutral-200/70 animate-pulse rounded-lg" />
         </div>
-        <div className="bg-white rounded-2xl border border-neutral-200/80 shadow-2xs overflow-hidden">
+        <div className="bg-white rounded-xl border border-neutral-200/80 shadow-2xs overflow-hidden">
           <div className="grid grid-cols-7 gap-px bg-neutral-100">
             {Array.from({ length: 35 }).map((_, i) => (
               <div key={i} className="bg-white p-2 min-h-[70px]">
@@ -278,7 +278,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
   return (
     <div id="calendar-view-container" className="space-y-3.5 animate-in fade-in duration-200">
       {/* 1. Minimal Top Calendar Header Controls */}
-      <div className="bg-white rounded-2xl p-3 sm:p-4 border border-neutral-200/80 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+      <div className="bg-white rounded-xl p-3 sm:p-4 border border-neutral-200/80 shadow-2xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
         {/* Navigation & Month Hierarchy */}
         <div className="flex items-center gap-2.5">
           <div className="flex items-center bg-neutral-100 rounded-lg p-0.5 border border-neutral-200/60">
@@ -296,7 +296,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
               id="calendar-today-btn"
               type="button"
               onClick={handleToday}
-              className="px-2.5 py-0.5 text-xs font-normal text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-md transition-all cursor-pointer font-mono"
+              className="px-2.5 py-0.5 text-xs font-normal text-neutral-700 hover:text-neutral-900 hover:bg-white rounded-md transition-all cursor-pointer tabular-nums"
             >
               Today
             </button>
@@ -360,9 +360,9 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
         <div className={showUnscheduled ? 'lg:col-span-9' : 'lg:col-span-12'}>
           {/* MONTH VIEW */}
           {viewType === 'month' && (
-            <div className="bg-white rounded-2xl border border-neutral-200/80 shadow-2xs overflow-hidden">
+            <div className="bg-white rounded-xl border border-neutral-200/80 shadow-2xs overflow-hidden">
               {/* Minimal Day Name Header */}
-              <div className="grid grid-cols-7 border-b border-neutral-200/70 bg-neutral-50/50 text-center py-2 text-[11px] font-mono uppercase text-neutral-400">
+              <div className="grid grid-cols-7 border-b border-neutral-200/70 bg-neutral-50/50 text-center py-2 text-[11px] tabular-nums uppercase text-neutral-400">
                 {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
                   <div key={day} className="tracking-wider">
                     {day}
@@ -396,7 +396,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                       {/* Cell Header: Day Number & Quick Add */}
                       <div className="flex items-center justify-between mb-1">
                         <span
-                          className={`text-xs font-mono inline-flex items-center justify-center w-5 h-5 rounded-md transition-all ${
+                          className={`text-xs tabular-nums inline-flex items-center justify-center w-5 h-5 rounded-md transition-all ${
                             cell.isToday
                               ? 'bg-neutral-900 text-white font-medium shadow-2xs'
                               : cell.isCurrentMonth
@@ -445,7 +445,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               </div>
 
                               {subtasks.length > 0 && (
-                                <span className="text-[9px] font-mono px-1 rounded bg-white/80 flex-shrink-0">
+                                <span className="text-[9px] tabular-nums px-1 rounded bg-white/80 flex-shrink-0">
                                   {subtasks.filter((s) => s.completed).length}/{subtasks.length}
                                 </span>
                               )}
@@ -462,14 +462,14 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
           {/* WEEK VIEW */}
           {viewType === 'week' && (
-            <div className="bg-white rounded-2xl border border-neutral-200/80 shadow-2xs overflow-hidden">
+            <div className="bg-white rounded-xl border border-neutral-200/80 shadow-2xs overflow-hidden">
               {/* Day Header */}
               <div className="grid grid-cols-7 border-b border-neutral-200/70 bg-neutral-50/50 text-center py-2.5 text-xs divide-x divide-neutral-200/60">
                 {weekDays.map((d) => (
                   <div key={d.dateStr} className="px-1">
-                    <div className="text-[10px] font-mono uppercase text-neutral-400">{d.dayName}</div>
+                    <div className="text-[10px] tabular-nums uppercase text-neutral-400">{d.dayName}</div>
                     <div
-                      className={`text-xs font-mono mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-md ${
+                      className={`text-xs tabular-nums mt-0.5 inline-flex items-center justify-center w-6 h-6 rounded-md ${
                         d.isToday ? 'bg-neutral-900 text-white font-medium' : 'text-neutral-800'
                       }`}
                     >
@@ -514,7 +514,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                               <div className="flex items-center justify-between mb-1">
                                 <div className="flex items-center gap-1">
                                   <span className={`w-1.5 h-1.5 rounded-full ${theme.dotColor}`} />
-                                  <span className="text-[10px] uppercase font-mono tracking-wider opacity-80">
+                                  <span className="text-[10px] uppercase tabular-nums tracking-wider opacity-80">
                                     {todo.category || 'General'}
                                   </span>
                                 </div>
@@ -553,7 +553,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
           {/* DAY VIEW */}
           {viewType === 'day' && (
-            <div className="bg-white rounded-2xl border border-neutral-200/80 shadow-2xs p-5">
+            <div className="bg-white rounded-xl border border-neutral-200/80 shadow-2xs p-5">
               {(() => {
                 const dateKey = `${currentDate.getFullYear()}-${String(
                   currentDate.getMonth() + 1
@@ -678,13 +678,13 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
 
         {/* 3. Unscheduled Tasks Tray */}
         {showUnscheduled && (
-          <div className="lg:col-span-3 bg-white rounded-2xl p-4 border border-neutral-200/80 shadow-2xs space-y-3">
+          <div className="lg:col-span-3 bg-white rounded-xl p-4 border border-neutral-200/80 shadow-2xs space-y-3">
             <div className="flex items-center justify-between pb-2 border-b border-neutral-100">
               <div className="flex items-center gap-2">
                 <Inbox className="w-4 h-4 text-neutral-600" />
                 <h3 className="text-xs font-medium text-neutral-900">Unscheduled Tasks</h3>
               </div>
-              <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-neutral-100 text-neutral-600">
+              <span className="text-[10px] tabular-nums px-1.5 py-px rounded bg-neutral-100 text-neutral-600">
                 {unscheduledTodos.length}
               </span>
             </div>
@@ -730,7 +730,7 @@ export const CalendarView: React.FC<CalendarViewProps> = ({
                         <span className={`w-1.5 h-1.5 rounded-full ${theme.dotColor}`} />
                         <span>{todo.category || 'General'}</span>
                       </div>
-                      <span className="capitalize font-mono text-[9px]">{todo.priority}</span>
+                      <span className="capitalize tabular-nums text-[9px]">{todo.priority}</span>
                     </div>
                     <div className="flex items-center gap-1.5">
                       <GripVertical className="w-3 h-3 opacity-40 flex-shrink-0" />

@@ -97,7 +97,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
           className="relative w-full max-w-md bg-white rounded-xl shadow-xl border border-neutral-200/90 overflow-hidden z-10"
           role="dialog"
           aria-modal="true"
-          aria-label={mode === 'login' ? 'Sign in to workspace' : 'Create an account'}
+          aria-label={mode === 'login' ? 'Sign in' : 'Create an account'}
           ref={dialogRef}
         >
           {/* Header */}
@@ -108,10 +108,12 @@ export const AuthModal: React.FC<AuthModalProps> = ({
               </div>
               <div>
                 <h3 className="text-sm font-medium text-neutral-900">
-                  {mode === 'login' ? 'Sign In to Workspace' : 'Create an Account'}
+                  {mode === 'login' ? 'Sign in' : 'Create an account'}
                 </h3>
                 <p className="text-[11px] text-neutral-500 font-normal">
-                  Multi-tenant JWT isolation
+                  {mode === 'login'
+                    ? 'Welcome back.'
+                    : 'Free for personal use.'}
                 </p>
               </div>
             </div>

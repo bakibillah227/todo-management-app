@@ -219,7 +219,7 @@ export const Login: React.FC<LoginProps> = ({
       {/* Bottom Minimal Footer / Privacy assurance */}
       <div className="w-full max-w-sm mx-auto text-center text-[11px] text-neutral-400 font-normal flex items-center justify-center gap-1.5 pb-2">
         <ShieldCheck className="w-3.5 h-3.5 text-neutral-400" />
-        <span>Secure JWT session & isolated tenant storage</span>
+        <span>Your tasks stay private to your account</span>
       </div>
     </div>
   );

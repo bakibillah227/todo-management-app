@@ -236,7 +236,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
             aria-modal="true"
             aria-label={initialData ? 'Edit task' : 'New task'}
             ref={dialogRef}
-            className="relative bg-white rounded-2xl border border-neutral-200/90 shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col z-10 my-6 overflow-hidden"
+            className="relative bg-white rounded-xl border border-neutral-200/90 shadow-xl max-w-lg w-full max-h-[90vh] flex flex-col z-10 my-6 overflow-hidden"
           >
             {/* Modal Header */}
             <div className="flex items-center justify-between px-5 py-3.5 border-b border-neutral-100 flex-shrink-0">
@@ -280,7 +280,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
                   value={title}
                   onChange={(e) => setTitle(e.target.value)}
                   placeholder="What needs to get done?"
-                  className="w-full px-3.5 py-2.5 text-xs bg-neutral-50/50 border border-neutral-200/80 rounded-xl focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-900 placeholder-neutral-400 transition-colors font-normal"
+                  className="w-full px-3.5 py-2.5 text-sm bg-neutral-50/50 border border-neutral-200/80 rounded-lg focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-900 placeholder-neutral-400 transition-colors font-normal"
                   autoFocus
                 />
               </div>
@@ -354,7 +354,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
                   type="date"
                   value={dueDate}
                   onChange={(e) => setDueDate(e.target.value)}
-                  className="w-full px-3 py-2 text-xs bg-neutral-50/50 border border-neutral-200/80 rounded-xl focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-800"
+                  className="w-full px-3 py-2 text-xs bg-neutral-50/50 border border-neutral-200/80 rounded-lg focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-800"
                 />
               </div>
 
@@ -396,7 +396,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
                         value={description}
                         onChange={(e) => setDescription(e.target.value)}
                         placeholder="Add context or notes for this task..."
-                        className="w-full px-3 py-2 text-xs bg-neutral-50/50 border border-neutral-200/80 rounded-xl focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-900 placeholder-neutral-400 resize-none transition-colors"
+                          className="w-full px-3 py-2 text-xs bg-neutral-50/50 border border-neutral-200/80 rounded-lg focus-visible:ring-1 focus-visible:ring-neutral-900 focus-visible:outline-none focus:bg-white text-neutral-900 placeholder-neutral-400 resize-none transition-colors"
                       />
                     </div>
 
@@ -586,7 +586,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
                   id="cancel-todo-modal-button"
                   type="button"
                   onClick={onClose}
-                  className="px-3.5 py-2 text-xs font-normal text-neutral-600 hover:bg-neutral-100 rounded-xl transition-colors cursor-pointer"
+                  className="px-3.5 py-2 text-xs font-normal text-neutral-600 hover:bg-neutral-100 rounded-lg transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -595,7 +595,7 @@ export const TodoModal: React.FC<TodoModalProps> = ({
                   type="submit"
                   disabled={isSubmitting}
                   aria-label={initialData ? 'Update Task' : 'Create Task'}
-                  className="px-4 py-2 text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white rounded-xl transition-colors flex items-center gap-1.5 shadow-2xs disabled:opacity-50 cursor-pointer"
+                  className="px-4 py-2 text-xs font-medium bg-neutral-900 hover:bg-neutral-800 text-white rounded-lg transition-colors flex items-center gap-1.5 shadow-2xs disabled:opacity-50 cursor-pointer"
                 >
                   {isSubmitting ? (
                     <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin" />

@@ -60,7 +60,7 @@ export const CategoryListView: React.FC<CategoryListViewProps> = ({
   return (
     <div id="category-list-view" className="space-y-4 animate-in fade-in duration-200">
       {/* 1. Clean Workspace / List Header without oversized stats cards */}
-      <div className="bg-white border border-neutral-200/80 rounded-2xl p-4 sm:p-5 shadow-2xs">
+      <div className="bg-white border border-neutral-200/80 rounded-xl p-4 sm:p-5 shadow-2xs">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-neutral-100">
           <div>
             <div className="flex items-center gap-2">
@@ -155,7 +155,7 @@ export const CategoryListView: React.FC<CategoryListViewProps> = ({
 
         {/* Empty State */}
         {displayTasks.length === 0 && (
-          <div className="bg-white border border-dashed border-neutral-200/90 rounded-2xl p-8 sm:p-10 text-center">
+          <div className="bg-white border border-dashed border-neutral-200/90 rounded-xl p-8 sm:p-10 text-center">
             <div className="w-8 h-8 rounded-lg bg-neutral-100 text-neutral-400 flex items-center justify-center mx-auto mb-2.5">
               <Inbox className="w-4 h-4" />
             </div>

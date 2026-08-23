@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { WifiOff, Download, X, CloudUpload, Sparkles } from 'lucide-react';
+import { WifiOff, Download, X, CloudUpload } from 'lucide-react';
 import { useSocket } from '../../context/SocketContext';
 
 export const OfflineBanner: React.FC = () => {
@@ -96,12 +96,11 @@ export const OfflineBanner: React.FC = () => {
             <Download className="w-4 h-4" />
           </div>
           <div className="flex-1">
-            <div className="text-xs font-bold flex items-center gap-1">
-              <span>Install TaskFlow PWA</span>
-              <Sparkles className="w-3 h-3 text-amber-400" />
+            <div className="text-xs font-bold">
+              <span>Install TaskFlow</span>
             </div>
             <div className="text-[11px] text-neutral-300">
-              Install as a standalone desktop/mobile app for 100% offline access.
+              Use TaskFlow as a standalone app, fully offline.
             </div>
           </div>
           <div className="flex items-center gap-1.5">
