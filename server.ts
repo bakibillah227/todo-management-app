@@ -14,7 +14,7 @@ import { initSockets } from './server/sockets/todoSockets.js';
 
 dotenv.config();
 
-const PORT = 3000;
+const PORT = Number(process.env.PORT) || 3000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
 async function startServer() {
