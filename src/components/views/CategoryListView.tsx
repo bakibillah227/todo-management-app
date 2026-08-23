@@ -1,9 +1,9 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { AnimatePresence } from 'motion/react';
 import { Todo } from '../../types';
 import { TodoCard } from '../todo/TodoCard';
 import { TodoListSkeleton } from '../ui/Skeleton';
-import { Plus, CheckCircle2, Circle, ListFilter, Inbox, Sparkles } from 'lucide-react';
+import { Plus, Inbox } from 'lucide-react';
 import { getCategoryTheme } from '../../utils/categoryTheme';
 
 interface CategoryListViewProps {

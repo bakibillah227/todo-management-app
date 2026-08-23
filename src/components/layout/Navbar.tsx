@@ -4,7 +4,6 @@ import {
   Plus,
   Search,
   X,
-  User as UserIcon,
   RefreshCw,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';

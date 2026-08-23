@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo, Suspense, lazy } from 'react';
+import { useState, useEffect, useCallback, useMemo, Suspense, lazy } from 'react';
 import { MainLayout } from './components/layout/MainLayout';
 import { NavSection, ViewMode } from './components/layout/Sidebar';
 import { HeaderBar } from './components/todo/HeaderBar';
@@ -485,6 +485,28 @@ export default function App() {
 
   const isCategoryView = Boolean(filters.category && filters.category !== 'all');
 
+  // Shared props for the task toolbar rendered above every workspace view
+  const headerBarProps = {
+    search: filters.search,
+    onSearchChange: setSearch,
+    priority: filters.priority,
+    onPriorityChange: setPriority,
+    sort: filters.sort,
+    onSortChange: setSort,
+    viewMode: headerViewMode,
+    onViewModeChange: handleHeaderViewModeChange,
+    onOpenCreate: handleOpenCreate,
+    hasActiveFilters,
+  };
+
+  // Resetting filters also returns the workspace to the matching base section
+  const resetToSection = (section: NavSection) => {
+    return () => {
+      resetFilters();
+      setCurrentSection(section);
+    };
+  };
+
   const currentViewTitle =
     isCategoryView
       ? filters.category
@@ -641,26 +663,7 @@ export default function App() {
         ) : viewMode === 'calendar' ? (
           <>
             {/* Header with View Switcher */}
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={() => handleOpenCreate()}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('all');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('all')} />
 
             {/* Interactive Drag & Drop Calendar */}
             <CalendarView
@@ -675,26 +678,7 @@ export default function App() {
         ) : viewMode === 'sticky_wall' ? (
           <>
             {/* Header with View Switcher */}
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={(cat) => handleOpenCreate(cat)}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('all');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('all')} />
 
             {/* Physical Workspace Sticky Wall */}
             <StickyWallView
@@ -712,26 +696,7 @@ export default function App() {
         ) : viewMode === 'kanban' ? (
           <>
             {/* Header with View Switcher */}
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={() => handleOpenCreate()}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('all');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('all')} />
 
             {/* Kanban Columns */}
             <KanbanBoard
@@ -747,26 +712,7 @@ export default function App() {
         ) : isCategoryView ? (
           <>
             {/* Category / Workspace List View */}
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={(cat) => handleOpenCreate(cat)}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('all');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('all')} />
 
             <CategoryListView
               categoryName={filters.category!}
@@ -790,26 +736,7 @@ export default function App() {
           </>
         ) : currentSection === 'today' ? (
           <>
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={() => handleOpenCreate()}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('today');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('today')} />
 
             <TodayView
               todos={displayTodos}
@@ -832,26 +759,7 @@ export default function App() {
           </>
         ) : currentSection === 'upcoming' ? (
           <>
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={() => handleOpenCreate()}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('upcoming');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('upcoming')} />
 
             <UpcomingView
               todos={displayTodos}
@@ -875,26 +783,7 @@ export default function App() {
         ) : (
           <>
             {/* Search, Filter & Sort Header Bar with View Switcher */}
-            <HeaderBar
-              search={filters.search}
-              onSearchChange={setSearch}
-              priority={filters.priority}
-              onPriorityChange={setPriority}
-              category={filters.category}
-              onCategoryChange={setCategory}
-              tag={filters.tag}
-              onTagChange={setTag}
-              sort={filters.sort}
-              onSortChange={setSort}
-              viewMode={headerViewMode}
-              onViewModeChange={handleHeaderViewModeChange}
-              onOpenCreate={() => handleOpenCreate()}
-              onResetFilters={() => {
-                resetFilters();
-                setCurrentSection('all');
-              }}
-              hasActiveFilters={hasActiveFilters}
-            />
+            <HeaderBar {...headerBarProps} onResetFilters={resetToSection('all')} />
 
             {/* Task List Subheader with Counter */}
             <div className="flex items-center justify-between mb-3 px-1 no-print">

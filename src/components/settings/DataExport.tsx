@@ -6,9 +6,7 @@ import {
   FileText,
   CheckCircle2,
   Filter,
-  Calendar,
   Layers,
-  Sparkles,
 } from 'lucide-react';
 import { Todo } from '../../types';
 import { useToast } from '../../context/ToastContext';

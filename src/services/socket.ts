@@ -1,5 +1,4 @@
 import { io, Socket } from 'socket.io-client';
-import { Todo } from '../types';
 
 let socket: Socket | null = null;
 
@@ -62,20 +61,4 @@ export const updateSocketAuth = (token: string | null) => {
       currentSocket.connect();
     }
   }
-};
-
-/**
- * Disconnect socket on logout if needed
- */
-export const disconnectSocket = () => {
-  if (socket) {
-    socket.disconnect();
-    socket = null;
-  }
-};
-
-export default {
-  getSocket,
-  updateSocketAuth,
-  disconnectSocket,
 };

@@ -245,29 +245,6 @@ export const removePendingMutation = async (queueId: number): Promise<void> => {
 };
 
 /**
- * Clears all mutations for a user
- */
-export const clearPendingMutations = async (userId?: string): Promise<void> => {
-  try {
-    const db = await getOfflineDB();
-    if (!userId) {
-      await db.clear('mutation_queue');
-      return;
-    }
-    const all = await getPendingMutations(userId);
-    const tx = db.transaction('mutation_queue', 'readwrite');
-    for (const m of all) {
-      if (m.queueId) {
-        await tx.store.delete(m.queueId);
-      }
-    }
-    await tx.done;
-  } catch (err) {
-    console.warn('⚠️ Failed to clear mutations from IndexedDB:', err);
-  }
-};
-
-/**
  * Executes and drains the pending offline mutation queue sequentially
  */
 export const processOfflineMutationQueue = async (
@@ -381,18 +358,4 @@ export const processOfflineMutationQueue = async (
   }
 
   return { syncedCount, errors };
-};
-
-export default {
-  getOfflineDB,
-  cacheTodosLocally,
-  getCachedTodos,
-  saveCachedTodo,
-  deleteCachedTodo,
-  enqueueMutation,
-  getPendingMutations,
-  getPendingMutationCount,
-  removePendingMutation,
-  clearPendingMutations,
-  processOfflineMutationQueue,
 };

@@ -1,14 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import {
   X,
-  User as UserIcon,
-  Mail,
   Calendar,
   ShieldCheck,
   CheckCircle2,
-  AlertCircle,
-  Clock,
-  Tag,
   CheckSquare2,
   Square,
   Ban,

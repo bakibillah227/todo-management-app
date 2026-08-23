@@ -75,11 +75,6 @@ userSchema.methods.comparePassword = async function (candidatePassword) {
   return await bcrypt.compare(candidatePassword, this.password);
 };
 
-// Alias method matchPassword for standard Mongoose auth conventions
-userSchema.methods.matchPassword = async function (candidatePassword) {
-  return await bcrypt.compare(candidatePassword, this.password);
-};
-
 const User = mongoose.models.User || mongoose.model('User', userSchema);
 
 export default User;

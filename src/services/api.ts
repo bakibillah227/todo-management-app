@@ -177,17 +177,6 @@ export const createTodo = async (
 };
 
 /**
- * Get a single todo by ID
- * GET /api/todos/:id
- */
-export const getTodoById = async (
-  id: string
-): Promise<ApiResponse<Todo>> => {
-  const response = await apiClient.get<ApiResponse<Todo>>(`/api/todos/${id}`);
-  return response.data;
-};
-
-/**
  * Update an existing todo by ID
  * PATCH /api/todos/:id
  */
@@ -324,30 +313,4 @@ export const fetchAdminSystemTelemetry = async (): Promise<{ success: boolean; t
 export const checkHealth = async (): Promise<any> => {
   const response = await apiClient.get('/api/health');
   return response.data;
-};
-
-export default {
-  apiClient,
-  setAuthToken,
-  getAuthToken,
-  removeAuthToken,
-  registerUser,
-  loginUser,
-  getCurrentUser,
-  updateUserProfile,
-  logoutUser,
-  fetchTodos,
-  createTodo,
-  getTodoById,
-  updateTodo,
-  deleteTodo,
-  toggleTodoStatus,
-  toggleSubtaskStatus,
-  checkHealth,
-  fetchAdminOverview,
-  fetchAdminUsers,
-  fetchAdminUserById,
-  updateAdminUserStatus,
-  updateAdminUserRole,
-  fetchAdminSystemTelemetry,
 };

@@ -6,13 +6,9 @@ import {
   FileSpreadsheet,
   AlertCircle,
   CheckCircle2,
-  X,
-  ArrowRight,
-  Sparkles,
-  Layers,
   HelpCircle,
 } from 'lucide-react';
-import { Priority, Todo } from '../../types';
+import { Priority } from '../../types';
 import { CreateTodoPayload } from '../../services/api';
 import { useToast } from '../../context/ToastContext';
 

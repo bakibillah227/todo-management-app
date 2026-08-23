@@ -1,19 +1,11 @@
-import React, { useEffect, useState, useMemo } from 'react';
+import React, { useEffect, useState } from 'react';
 import {
   Users,
   Search,
-  Filter,
   ShieldCheck,
   Shield,
-  CheckCircle2,
-  Ban,
-  MoreVertical,
-  Calendar,
-  ListTodo,
   RefreshCw,
   Eye,
-  AlertCircle,
-  ArrowUpDown,
   UserCheck,
   UserX,
 } from 'lucide-react';

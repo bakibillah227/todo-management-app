@@ -11,13 +11,7 @@ import {
   Tag,
   Download,
   ListChecks,
-  ChevronRight,
-  ShieldCheck,
-  Sparkles,
-  Command,
-  Layers,
   Clock,
-  ArrowUpRight,
 } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 

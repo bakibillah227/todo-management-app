@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { WifiOff, Download, X, Check, CloudUpload, Sparkles } from 'lucide-react';
+import { WifiOff, Download, X, CloudUpload, Sparkles } from 'lucide-react';
 import { useSocket } from '../../context/SocketContext';
 
 export const OfflineBanner: React.FC = () => {

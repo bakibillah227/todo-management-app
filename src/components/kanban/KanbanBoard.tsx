@@ -1,14 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Todo, Priority } from '../../types';
+import { motion } from 'motion/react';
+import { Todo } from '../../types';
 import {
   Plus,
   GripVertical,
-  CheckCircle2,
   Clock,
   ListChecks,
-  Tag,
-  Check,
 } from 'lucide-react';
 import { getCategoryTheme } from '../../utils/categoryTheme';
 
@@ -18,7 +15,6 @@ interface KanbanBoardProps {
   onEdit: (todo: Todo) => void;
   onDelete: (id: string) => void;
   onStatusChange: (todoId: string, completed: boolean) => Promise<void>;
-  onPriorityChange?: (todoId: string, priority: Priority) => Promise<void>;
   onOpenCreate: (defaultStatus?: 'active' | 'completed') => void;
   loading?: boolean;
 }

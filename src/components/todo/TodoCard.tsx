@@ -85,7 +85,6 @@ export const TodoCard: React.FC<TodoCardProps> = ({
   let dueDateText: string | null = null;
   let dueTimeText: string | null = null;
   let isOverdue = false;
-  let isToday = false;
 
   if (todo.dueDate) {
     const d = new Date(todo.dueDate);
@@ -95,7 +94,6 @@ export const TodoCard: React.FC<TodoCardProps> = ({
       const dueStart = new Date(d.getFullYear(), d.getMonth(), d.getDate());
 
       if (dueStart.getTime() === todayStart.getTime()) {
-        isToday = true;
         dueDateText = 'Today';
       } else {
         dueDateText = d.toLocaleDateString('en-US', {

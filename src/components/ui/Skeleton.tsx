@@ -1,18 +1,5 @@
 import React from 'react';
 
-interface SkeletonProps extends React.HTMLAttributes<HTMLDivElement> {
-  className?: string;
-}
-
-export const Skeleton: React.FC<SkeletonProps> = ({ className = '', ...props }) => {
-  return (
-    <div
-      className={`animate-pulse bg-neutral-200/70 rounded-xl ${className}`}
-      {...props}
-    />
-  );
-};
-
 export const TodoCardSkeleton: React.FC = () => {
   return (
     <div className="bg-white border border-neutral-200/80 rounded-xl p-5 shadow-xs flex items-start gap-4 animate-pulse">
@@ -50,5 +37,3 @@ export const TodoListSkeleton: React.FC<{ count?: number }> = ({ count = 4 }) =>
     </div>
   );
 };
-
-export default Skeleton;

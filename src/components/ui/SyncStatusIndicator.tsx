@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Wifi, WifiOff, RefreshCw, CheckCircle2, HardDriveDownload } from 'lucide-react';
+import { RefreshCw } from 'lucide-react';
 import { useSocket } from '../../context/SocketContext';
 
 interface SyncStatusIndicatorProps {

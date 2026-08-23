@@ -5,7 +5,6 @@ import {
   Eye,
   EyeOff,
   AlertCircle,
-  ArrowRight,
   ArrowLeft,
   ShieldCheck,
 } from 'lucide-react';

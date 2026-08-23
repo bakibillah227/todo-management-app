@@ -1,14 +1,10 @@
 import React, { useState, useMemo } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
 import { Todo, Priority, CalendarViewType } from '../../types';
 import {
   ChevronLeft,
   ChevronRight,
   Calendar as CalendarIcon,
   Plus,
-  Clock,
-  CheckCircle2,
-  ListChecks,
   GripVertical,
   Inbox,
   Check,

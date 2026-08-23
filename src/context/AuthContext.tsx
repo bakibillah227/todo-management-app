@@ -7,7 +7,6 @@ import {
   logoutUser,
   updateUserProfile,
   getAuthToken,
-  setAuthToken,
 } from '../services/api';
 
 export interface AuthContextType {

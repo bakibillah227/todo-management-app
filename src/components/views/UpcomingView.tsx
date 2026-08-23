@@ -1,7 +1,7 @@
 import React from 'react';
 import { Todo } from '../../types';
 import { TodoList } from '../todo/TodoList';
-import { Plus, Calendar, CalendarDays, ChevronRight } from 'lucide-react';
+import { Plus } from 'lucide-react';
 
 interface UpcomingViewProps {
   todos: Todo[];

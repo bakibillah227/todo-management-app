@@ -4,21 +4,15 @@ import {
   X,
   Calendar,
   CalendarCheck,
-  Clock,
   ChevronsRight,
   Columns3,
   StickyNote,
   Settings,
   LogOut,
-  Sliders,
-  User as UserIcon,
-  Tag,
-  ListTodo,
   ShieldCheck,
 } from 'lucide-react';
 import { CategoryFilter } from '../../types';
 import { useAuth } from '../../context/AuthContext';
-import { CATEGORY_THEMES } from '../../utils/categoryTheme';
 
 export type NavSection =
   | 'upcoming'

@@ -6,14 +6,8 @@ import {
   Cpu,
   RefreshCw,
   Zap,
-  Activity,
-  CheckCircle2,
   AlertTriangle,
   Clock,
-  Layers,
-  Terminal,
-  ShieldCheck,
-  Globe,
 } from 'lucide-react';
 import { fetchAdminSystemTelemetry, checkHealth } from '../../services/api';
 import { AdminSystemTelemetry } from '../../types';

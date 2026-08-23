@@ -1,7 +1,7 @@
 import React from 'react';
 import { Todo } from '../../types';
 import { TodoList } from '../todo/TodoList';
-import { Plus, Sun, Sunrise, Sunset, Moon, CalendarCheck2 } from 'lucide-react';
+import { Plus, Sun, Sunrise, Sunset, CalendarCheck2 } from 'lucide-react';
 
 interface TodayViewProps {
   todos: Todo[];

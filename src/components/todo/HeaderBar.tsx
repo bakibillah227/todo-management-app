@@ -10,17 +10,13 @@ import {
   Calendar,
   SlidersHorizontal,
 } from 'lucide-react';
-import { PriorityFilter, SortOption, CategoryFilter, AppViewMode } from '../../types';
+import { PriorityFilter, SortOption, AppViewMode } from '../../types';
 
 interface HeaderBarProps {
   search: string;
   onSearchChange: (val: string) => void;
   priority: PriorityFilter;
   onPriorityChange: (val: PriorityFilter) => void;
-  category?: CategoryFilter;
-  onCategoryChange?: (val: CategoryFilter) => void;
-  tag?: string;
-  onTagChange?: (val: string) => void;
   sort: SortOption;
   onSortChange: (val: SortOption) => void;
   viewMode?: AppViewMode;
@@ -35,10 +31,6 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
   onSearchChange,
   priority,
   onPriorityChange,
-  category = 'all',
-  onCategoryChange,
-  tag = '',
-  onTagChange,
   sort,
   onSortChange,
   viewMode = 'list',
@@ -49,10 +41,7 @@ export const HeaderBar: React.FC<HeaderBarProps> = ({
 }) => {
   const [isFiltersOpen, setIsFiltersOpen] = useState(false);
 
-  const isCategoryFiltered = category && category !== 'all';
-  const isTagFiltered = tag && tag !== 'all';
   const isPriorityFiltered = priority && priority !== 'all';
-  const isSearchFiltered = search && search.trim().length > 0;
 
   return (
     <div

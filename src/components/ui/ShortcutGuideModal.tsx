@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Command, Keyboard, X, Sparkles } from 'lucide-react';
+import { Keyboard, X, Sparkles } from 'lucide-react';
 import { useFocusTrap } from '../../hooks/useFocusTrap';
 
 interface ShortcutGuideModalProps {

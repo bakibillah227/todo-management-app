@@ -6,10 +6,6 @@ import {
   Printer,
   X,
   Database,
-  FileSpreadsheet,
-  FileJson,
-  FileText,
-  Sparkles,
   ShieldCheck,
   CheckCircle2,
 } from 'lucide-react';

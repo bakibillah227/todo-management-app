@@ -5,8 +5,6 @@ export type SortOption = 'newest' | 'oldest' | 'dueDate' | 'priority';
 export type Category = 'Work' | 'Personal' | 'Study' | 'Finance' | 'General' | string;
 export type CategoryFilter = 'all' | 'Work' | 'Personal' | 'Study' | 'Finance' | 'General' | string;
 export type AppViewMode = 'list' | 'kanban' | 'calendar' | 'sticky_wall' | 'settings' | 'admin';
-export type AdminSubView = 'overview' | 'users' | 'system';
-export type SettingsSubView = 'account' | 'appearance' | 'productivity' | 'data' | 'shortcuts';
 export type CalendarViewType = 'month' | 'week' | 'day';
 export type SyncStatus = 'synced' | 'syncing' | 'offline';
 

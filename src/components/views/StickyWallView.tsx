@@ -4,16 +4,11 @@ import { Todo, Priority } from '../../types';
 import {
   Plus,
   Check,
-  MoreHorizontal,
   PenLine,
   Trash2,
   ListChecks,
   Calendar,
-  Tag,
   Palette,
-  Search,
-  Filter,
-  Inbox,
   StickyNote as StickyIcon,
 } from 'lucide-react';
 import {
